@@ -145,18 +145,49 @@ int DeleteNode(LinkList L, int Position, int *Value)
     return 1;
 }
 
+void Head_Insert(ListNode *L, ElemType Value)
+{
+    ListNode *Node = (ListNode *)malloc(sizeof(ListNode));
+    Node->data = Value;
+    Node->next = L->next;
+    L->next = Node;
+}
+
+void Tail_Insert(ListNode *L, ElemType Value)
+{
+    ListNode *Node = (ListNode *)malloc(sizeof(ListNode));
+    ListNode *Head = L;
+    while (Head->next != NULL)
+    {
+        Head = Head->next;
+    }
+    Node->data = Value;
+    Node->next = NULL;
+    Head->next = Node;
+}
+
 int main()
 {
     int a[] = {1, 2, 3};
     LinkList L = createTail(a, 3);
     PrintList(L);
 
-    InsertNode(L, 2, 99);
+    // InsertNode(L, 2, 99);
+    // PrintList(L);
+
+    // int Value;
+    // DeleteNode(L, 2, &Value);
+    // cout << "Deleted: " << Value << endl;
+    // PrintList(L);
+
+    cout << "Head Insert:" << endl;
+
+    Head_Insert(L, 99);
     PrintList(L);
 
-    int Value;
-    DeleteNode(L, 2, &Value);
-    cout << "Deleted: " << Value << endl;
+    cout << "Tail Insert:" << endl;
+
+    Tail_Insert(L, 4);
     PrintList(L);
 
     return 0;

@@ -34,7 +34,7 @@ using namespace std;
 
 typedef int ElemType;
 
-typedef struct ListNode
+typedef struct ListNode // Have a Head node
 {
     ElemType data;
     struct ListNode *next;
@@ -83,10 +83,81 @@ void PrintList(LinkList L)
     cout << endl;
 }
 
+ListNode *GetElement_Position(LinkList L, int Position)
+{
+    if (Position < 0)
+    {
+        return NULL;
+    }
+    ListNode *Target = L;
+    int posi = 0;
+    while (Target != NULL && posi < Position)
+    {
+        Target = Target->next;
+        posi++;
+    }
+    return Target;
+}
+
+ListNode *GetElement_Value(LinkList L, int Value)
+{
+    ListNode *Target = L->next;
+    while (Target != NULL && Target->data != Value)
+    {
+        Target = Target->next;
+    }
+    return Target;
+}
+
+int InsertNode(LinkList L, int Position, int Value)
+{
+    if (Position < 1)
+    {
+        return 0;
+    }
+    ListNode *Target = GetElement_Position(L, Position - 1);
+    if (Target == NULL)
+    {
+        return 0;
+    }
+    ListNode *node = (ListNode *)malloc(sizeof(ListNode));
+    node->data = Value;
+    node->next = Target->next;
+    Target->next = node;
+    return 1;
+}
+
+int DeleteNode(LinkList L, int Position, int *Value)
+{
+    if (Position < 1)
+    {
+        return 0;
+    }
+    ListNode *Target = GetElement_Position(L, Position - 1);
+    if (Target == NULL || Target->next == NULL)
+    {
+        return 0;
+    }
+    ListNode *De_Node = Target->next;
+    Target->next = De_Node->next;
+    *Value = De_Node->data;
+    free(De_Node);
+    return 1;
+}
+
 int main()
 {
     int a[] = {1, 2, 3};
     LinkList L = createTail(a, 3);
     PrintList(L);
+
+    InsertNode(L, 2, 99);
+    PrintList(L);
+
+    int Value;
+    DeleteNode(L, 2, &Value);
+    cout << "Deleted: " << Value << endl;
+    PrintList(L);
+
     return 0;
 }

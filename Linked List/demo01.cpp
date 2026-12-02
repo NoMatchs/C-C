@@ -166,29 +166,114 @@ void Tail_Insert(ListNode *L, ElemType Value)
     Head->next = Node;
 }
 
+void DeleteDuplicates(ListNode *head, int n)
+{
+    int *flag = (int *)malloc(sizeof(int) * (n + 1));
+
+    for (int i = 0; i <= n; i++)
+    {
+        flag[i] = 0;
+    }
+
+    ListNode *prev = head;
+    ListNode *p = head->next;
+
+    while (p != NULL)
+    {
+        int m = (p->data > 0) ? p->data : -p->data;
+
+        if (flag[m] == 0)
+        {
+            flag[m] = 1;
+            prev = p;
+            p = p->next;
+        }
+        else
+        {
+            prev->next = p->next;
+            free(p);
+            p = prev->next;
+        }
+    }
+    free(flag);
+}
+
+void rearrange(ListNode *head)
+{
+    if (head->next == NULL || head->next->next == NULL)
+    {
+        return;
+    }
+
+    ListNode *oddHead = (ListNode *)malloc(sizeof(ListNode));
+    ListNode *evenHead = (ListNode *)malloc(sizeof(ListNode));
+
+    oddHead->next = NULL;
+    evenHead->next = NULL;
+
+    ListNode *p = head->next;
+    ListNode *oddtail = oddHead;
+
+    int idx = 1;
+
+    while (p != NULL)
+    {
+        ListNode *next = p->next;
+        if (idx % 2 == 1)
+        {
+            oddtail->next = p;
+            oddtail = p;
+            p->next = NULL;
+        }
+        else
+        {
+            p->next = evenHead->next;
+            evenHead->next = p;
+        }
+        p = next;
+        idx++;
+    }
+
+    oddtail->next = evenHead->next;
+
+    head->next = oddHead->next;
+
+    free(oddHead);
+    free(evenHead);
+}
+
 int main()
 {
-    int a[] = {1, 2, 3};
-    LinkList L = createTail(a, 3);
+    int a[] = {1, 2, 3, 4, 5, 6};
+
+    cout << sizeof(a) / sizeof(int) << endl;
+
+    LinkList L = createTail(a, sizeof(a) / sizeof(int));
     PrintList(L);
 
-    // InsertNode(L, 2, 99);
+    DeleteDuplicates(L, sizeof(a) / sizeof(int));
+    PrintList(L);
+
+    rearrange(L);
+    PrintList(L);
+
+    // // InsertNode(L, 2, 99);
+    // // PrintList(L);
+
+    // // int Value;
+    // // DeleteNode(L, 2, &Value);
+    // // cout << "Deleted: " << Value << endl;
+    // // PrintList(L);
+
+    // cout << "Head Insert:" << endl;
+
+    // Head_Insert(L, 99);
     // PrintList(L);
 
-    // int Value;
-    // DeleteNode(L, 2, &Value);
-    // cout << "Deleted: " << Value << endl;
+    // cout << "Tail Insert:" << endl;
+
+    // Tail_Insert(L, 4);
     // PrintList(L);
-
-    cout << "Head Insert:" << endl;
-
-    Head_Insert(L, 99);
-    PrintList(L);
-
-    cout << "Tail Insert:" << endl;
-
-    Tail_Insert(L, 4);
-    PrintList(L);
 
     return 0;
 }

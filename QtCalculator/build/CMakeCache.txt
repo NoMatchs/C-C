@@ -319,7 +319,7 @@ Qt6WidgetsTools_DIR:PATH=X:/A_Tool/Qt/6.12.0/mingw_64/lib/cmake/Qt6WidgetsTools
 Qt6Widgets_DIR:PATH=X:/A_Tool/Qt/6.12.0/mingw_64/lib/cmake/Qt6Widgets
 
 //The directory containing a CMake configuration file for Qt6.
-Qt6_DIR:PATH=X:/A_Tool/Qt/6.12.0/mingw_64/lib/cmake/Qt6
+Qt6_DIR:PATH=Qt6_DIR-NOTFOUND
 
 //Value Computed by CMake
 QtCalculator_BINARY_DIR:STATIC=D:/Code/C++&C/QtCalculator/build
